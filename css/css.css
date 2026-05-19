@@ -1,0 +1,849 @@
+*{margin: 0;
+padding: 0;
+box-sizing: border-box;}
+body{background-color: black; color: whitesmoke;perspective: 700px;}
+.top-task-bar{background-color: rgb(0, 0, 0);
+font-size: 22px;
+color: whitesmoke;
+padding-top: 10px;
+position: relative;}
+                                    /*           position          */
+.top-task-bar li ,.top-task-bar ul {display:inline;cursor: pointer; position: relative;}
+.top-task-bar ul {margin-left: 5%;}
+.top-task-bar li {padding: 6px;}
+.top-task-bar .right {margin-left: 55%;
+margin-right:5% ;}
+                                    /*           effects              */
+.top-task-bar li::after ,.right-lower li::after{
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: 0;
+    top: 0;
+    border-left: 3px solid gold;
+    transition: 1s;
+}
+.top-task-bar li:hover,.right-lower li:hover {color: gold; transition: 1s;}
+.top-task-bar li:hover::after ,.right-lower li:hover::after {
+    height:100% ;
+}
+
+.top-task-bar li::before ,.right-lower li::before{
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    right: 0;
+    bottom: 0;
+    border-right: 3px solid gold;
+    transition: 1s;
+}
+.top-task-bar li:hover::before ,.right-lower li:hover::before{
+    height:100% ;
+}
+.icon:hover , .icon-low:hover{transform: rotateY(180deg); transition: 1s;}
+
+                                    /*                  lower                */
+.lower-task-bar{width: 100%;
+height: 100px;
+display: grid;
+grid-template-columns: 1FR 1fr 1fr;
+color: whitesmoke;
+align-items: center;
+
+}
+
+.pic{width: 60%;
+height: 100%;
+background-image:url(../img/logo.jpg);
+background-size: cover;
+background-position-y: -70px;
+background-position-x: -70px;}
+
+.middel{
+font-size: 26px;
+padding: 10px 20px;
+text-align: center;
+
+}
+
+.middel ul ,.middel li {display:inline;
+    cursor: pointer;
+    position: relative; 
+    padding: 10px;
+}
+.middel > ul > li::after{content: "";
+    width: 0;
+    height: 0;
+    top: 0;
+    left: 0;
+    position: absolute;
+    
+transition: 1s;}
+
+.middel >ul > li:hover::after{height: 100%;width: 100%;
+border-left: 3px solid gold;
+border-top: 3px solid gold;}
+
+.middel > ul > li::before{content: "";
+    width: 0;
+    height: 0;
+    bottom: 0;
+    right: 0;
+    position: absolute;
+    
+transition: 1s;}
+
+.middel > ul > li:hover::before{height: 100%;width: 100%;
+border-right: 3px solid gold;
+border-bottom: 3px solid gold;}
+
+.cars{display:flex; position: relative;}
+.cars:hover .hidden {display: flex;}
+.hidden {position: absolute;
+top: 100%;
+left: 0;
+display: none;
+background-color: black;
+
+border: 3px solid gold;
+border-radius: 9%;
+}
+
+.hidden li {
+    display: block;
+    padding: 20px;
+    width: fit-content;
+    
+}
+.list-header{color: rgb(255, 255, 255); border-bottom: 2px solid gray;
+font-family: 'Black Ops One', cursive;
+color: gold;
+}
+
+.hidden li:hover {font-size: 28px;}
+
+.right-lower{ text-align: right;
+font-size: 26px; text-align: center;}
+
+.right-lower ul , .right-lower li {display:inline;
+    cursor: pointer; 
+    position: relative; 
+    padding-right: 6px;
+}
+
+
+                            /*      loading page         */
+.loading-page{display: flex;}
+.loading-page-img{width: 30%; height: 90vh;background-image:url(../img/loading-page.jpeg) ;
+background-size: cover;
+background-position-y: 90% ;}
+.loading-page-content{width: 30%; text-align: center;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 20%;
+    margin-top: 8%;
+    border-radius: 15%;
+    transition: 2s;
+    /* border: 3px solid; */
+}
+.loading-page-content:hover{box-shadow: 5px 5px 10px 20px gold;}
+.loading-page-content > h2 {font-family: 'Black Ops One' ,cursive;
+padding-top: 10%;
+font-size: 66px;
+color: gold;
+}
+.line{width: 20%;
+height: 4px;
+background-color: gold;
+margin: auto;
+}
+
+.loading-page-content > h4 {
+    padding-top: 10%;
+    font-size: 35px;
+    font-family:'Mrs Saint Delafield';
+}
+.loading-page-content h4:hover{color: gold; transition: 1s;}
+
+.loading-page-content p {padding: 10% 30px; text-transform: capitalize;}
+
+
+.loading-page-content >button{width: 25%;
+height: 15%;
+font-size: 30px;
+text-transform: capitalize;
+font-family: 'Oswald', cursive;
+}
+
+.loading-page-content >button:hover{background-color: gold;color: rgb(0, 0, 0);
+    cursor: grab;
+    transition: 1s;}
+
+
+                                    /*              categories           */
+
+.categories{background-color: rgb(0, 0, 0); height: 80vb;width: 100%;}
+
+.categories-contain{display: flex;
+position: relative;
+width: 100%;
+height: 80%;
+justify-content: space-evenly;
+
+}
+
+.categorie1 , .categorie2 ,.categorie3{
+width: 30%;
+height: 100%;
+margin-top: 5%;
+background-size: cover;
+border: 3px solid rgb(255, 255, 255);
+
+text-align: center;
+font-size: 22px;
+cursor: pointer;
+overflow: hidden;
+
+}
+
+.categorie1:hover,
+.categorie2:hover,
+.categorie3:hover{border: 6px solid gold;
+transition: 1s;
+box-shadow: 5px 5px 10px 3px gold;
+}
+
+
+
+
+.categorie1{background-image:url(../img/sports-car.jpg) ;
+background-position-x: 20%;
+
+font-family:'Shrikhand',cursive ;
+}
+.categorie2{background-image:url(../img/muscle-car.webp) ;
+background-position-x: 80%;
+
+font-family: 'Black ops one',cursive;
+}
+.categorie3{ background-image:url(../img/crossover-carr.jpg) ;
+background-position-x: 36%;
+
+font-family: 'Racing sans one',cursive;
+
+}
+
+.categoris-content1,.categoris-content2,.categoris-content3{margin-top: 100%;
+    color:#B0B0B0;
+    overflow: hidden;
+}
+
+.categorie1:hover .categoris-content1 ,
+.categorie2:hover .categoris-content2,
+.categorie3:hover .categoris-content3
+{margin-top: 90%; transition: 1s;}
+
+.categoris-content1 >p,
+.categoris-content2 >p,
+.categoris-content3 >p 
+{text-decoration: underline; color: gold;}
+
+/* ----------------------trending-------------------- */
+
+.trend{width: 100%; height: 100vb;
+    /* background-color: rgb(16, 64, 107); */
+}
+
+.trend-header{width: 100%;
+    height: 10%;
+    
+
+    padding: 3%;
+
+}
+.trend-header>p{display: inline;
+font-size: 30px;
+padding-left: 1%;
+cursor: pointer;
+
+}
+.trend-header>p:hover{font-size: 33px;}
+.slected{color: gold; border-bottom: 3px solid;}
+.trend-header>h2{display: inline;
+font-size: 60px;
+text-transform: uppercase;
+padding-right: 30%;
+cursor: pointer;
+
+}
+.trend-line{width: 80%;
+height: 3px;
+
+background-color: whitesmoke;
+margin: auto;}
+
+/*----------------------------- ------------------------------------------ */
+.trend-content{width: 100%;
+height: 100vh;
+margin-top: 10%;
+position: relative;
+perspective: 2000px;
+display: flex;
+justify-content: space-evenly;
+}
+
+.trend-card1 ,
+.trend-card1-f,
+.trend-card1-b ,
+
+.trend-card2 ,
+.trend-card2-f,
+.trend-card2-b,
+
+.trend-card3 ,
+.trend-card3-f,
+.trend-card3-b,
+
+.trend-card4 ,
+.trend-card4-f,
+.trend-card4-b{
+width: 20%;
+height: 780px;
+border: 1px solid;
+
+
+}
+.trend-card1-f,
+.trend-card1-b, 
+
+.trend-card2-f,
+.trend-card2-b,
+
+.trend-card3-f,
+.trend-card3-b,
+
+
+.trend-card4-f,
+.trend-card4-b
+
+{position: absolute;
+width: 100%;
+height: 100%;
+backface-visibility: hidden;}
+
+.trend-card1-f,
+.trend-card2-f,
+.trend-card3-f,
+.trend-card4-f{z-index: 1;
+    background-image:url(../img/winner-card.jpg) ;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.trend-card1-b,
+.trend-card2-b,
+.trend-card3-b,
+.trend-card4-b{
+    background-image: url(../img/f1-back.webp) ;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position-x: 60%;
+    transform: rotateY(180deg);
+}
+
+.trend-card1,
+.trend-card2,
+.trend-card3,
+.trend-card4{transform-style: preserve-3d;
+position: relative;
+transition: 1s;
+
+}
+
+.trend-card1:hover,
+.trend-card2:hover,
+.trend-card3:hover,
+.trend-card4:hover{transform: rotateY(180deg);}
+
+.card-text , .card-text2 ,.card-text3 ,.card-text4{
+    margin-top: 10%;
+    width: 50%;
+    margin-left: 25%;
+    backface-visibility: hidden;
+text-align: center;}
+.card-text p  , .card-text2 p ,.card-text3 p ,.card-text4 p{padding: 10px; color:#B0B0B0;}
+.card-text h3  , .card-text2 h3 ,.card-text3 h3 ,.card-text4 h3 {color: gold; font-size: 30px;}
+
+.card-icon{font-size: 40px;
+cursor: pointer;
+width: 50%;
+margin-top: 160%;
+margin-left: 25%;
+}
+
+.card-icon i {padding: 15;}
+.card-icon i:hover{color: gold;}
+
+.trend-card2-f{background-image:url(../img/car-card.jpeg) ;}
+.trend-card3-f{background-image:url(../img/track-card.avif) ;}
+.trend-card4-f{background-image: url(../img/teams-card.jpg);}
+
+
+.card-text2 h3{margin-top: -5px;}
+.card-text2 p{padding: 10px; color:#929191;}
+.card-text2 h3:first-of-type {color: rgb(173, 22, 22); font-size: 30px; font-family: 'shrikhand' ,cursive;}
+.card-text2 h3:last-of-type {color: rgb(15, 15, 66); font-size: 30px; font-family: 'shrikhand' ,cursive;}
+.card-text2 >p {margin-top: 280%;}
+
+.card-text3 h3 {margin-top: 300%; font-size: 36px; color: rgb(171, 25, 9); font-family:'tourny',cursive ;}
+.card-text3 p {color: black;}
+
+.card-text4 h3{margin-top: 130%; color:rgb(5, 29, 61);
+    font-size: 60px;
+font-family: 'faster one' ,cursive;}
+
+
+/* ---------------------------------------------------------------------------------------------------------------------------- */
+.quote{background-color:#B0B0B0;
+width: 90%; 
+color: black;
+margin: auto;
+text-align: center;
+font-size: 40px;
+border-radius: 20%;
+padding: 20px 40px;}
+.quote h2 {text-transform: uppercase; transition: 0.5s; cursor: pointer;padding-top: 10px;
+padding-bottom: 55px;font-family: 'shrikhand' ,cursive;}
+.quote h2:hover{color: gold;}
+.quote p{text-transform: capitalize; padding-bottom: 5%;}
+.quote-teller img {width: 100px;
+height: 100px; 
+border-radius: 50%;
+display: inline;}
+.quote-teller{display: flex;
+justify-content: center;}
+
+.quote-teller-text h4{font-size: 16px;
+display: inline-block;
+font-family: 'rouge script',cursive;}
+.quote-teller-text p {font-size: 16px; padding-left: 2%;}
+
+
+
+/* -------------------------------------------------------------------------------------------------------------------- */
+
+.you-may-like{width: 100%;
+height:100vh;
+/* background-color: teal; */
+position: relative;
+margin-top: 5%;
+}
+
+.may-like-cards{
+    width: 100%;
+    height: 80%;
+
+    
+    display: flex;
+justify-content: space-evenly;
+}
+
+
+
+
+.may-like-holder1,
+.may-like-holder2,
+.may-like-holder3,
+.may-like-holder4
+{
+    width: 22%;
+    height: 100%;
+    display: flex;
+    flex-direction: column; 
+    
+}
+
+
+.may-like-card1,
+.may-like-card2,
+.may-like-card3,
+.may-like-card4
+{
+    width: 100%;
+    height: 80%;
+    
+    background-image:url(../img/lamb-car1.webp) ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid;
+    position: relative; 
+    cursor: pointer;
+
+}
+
+.may-like-card2{background-image: url(../img/range-rover-car.webp);}
+.may-like-card3{background-image:url(../img/bmw-car.png) ;}
+.may-like-card4{background-image:url(../img/audi-car.webp);
+background-position-x: left;}
+
+
+
+
+
+
+
+.may-like-card1::after,
+.may-like-card2::after,
+.may-like-card3::after,
+.may-like-card4::after
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 0;
+    transition: 1s;
+
+    background-image:url(../img/lamb-logo.webp) ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+}
+
+
+.may-like-card2::after{background-image:url(../img/rang-rover-logo.webp) ;
+background-size:contain ;
+background-repeat: repeat-y;}
+
+.may-like-card3::after{background-image:url(../img/bmw-logoo.webp);
+background-size: cover;}
+
+.may-like-card4::after{background-image: url(../img/audi-logo.jpg);}
+
+
+.may-like-card1:hover::after,
+.may-like-card2:hover::after,
+.may-like-card3:hover::after,
+.may-like-card4:hover::after
+{height: 100%;}
+
+.may-like-text1,
+.may-like-text2,
+.may-like-text3,
+.may-like-text4
+{ 
+    text-align: center;
+    padding: 10px 20px;
+    
+    cursor: pointer; 
+
+
+
+}
+.may-like-icon{
+font-size: 30px;
+z-index: 3;
+margin-left: 40%;
+margin-top: 100%;
+cursor: pointer;
+
+display: none;
+position: absolute;}
+
+.may-like-icon i:hover{color: gold;}
+
+.may-like-card1:hover .may-like-icon,
+.may-like-card2:hover .may-like-icon,
+.may-like-card3:hover .may-like-icon,
+.may-like-card4:hover .may-like-icon
+{display: block;}
+.may-like-holder1:hover .may-like-text1 h2,
+.may-like-holder2:hover .may-like-text2 h2,
+.may-like-holder3:hover .may-like-text3 h2,
+.may-like-holder4:hover .may-like-text4 h2
+{
+    color: gold;
+    font-size: 45px;
+    transition: 1s;
+}
+
+.may-like-text1 h2{font-family: 'rouge script',cursive;font-size: 40px;padding-bottom: 10px;}
+.may-like-text2 h2{font-family: 'oswald',cursive;font-size: 40px;padding-bottom: 10px;}
+.may-like-text3 h2{font-family: 'playfair display',cursive;font-size: 40px;padding-bottom: 10px;}
+.may-like-text4 h2{font-family: 'archivo',cursive;font-size: 40px;padding-bottom: 10px;}
+
+.you-may-like-head{width: fit-content;height: 20%;text-align: center; margin: auto; cursor: pointer;}
+
+.you-may-like-head p {text-transform: uppercase;font-family:'playfair display',cursive; ; font-size: 60px;}
+.you-may-like-head p:hover{color: gold; font-size: 65px;transition: 1s;}
+
+/* -------------------------------------------------------------------------------------------------------------------- */
+
+.news
+{width: 100%;
+height: 80vh;
+/* background-color: rgb(12, 12, 94); */
+
+margin-top: 20%;
+display: flex;
+justify-content: space-evenly;
+}
+
+.news-b1,
+.news-b2,
+.news-b3
+{
+    width: 25%;
+    height: 90%;
+    /* background-color: lawngreen; */
+
+    border: 1px solid;
+}
+.news-img,
+.news-img2,
+.news-img3
+{width: 100%;
+height: 70%;
+background-image: url(../img/electric-cars.webp);
+background-repeat: no-repeat;
+background-size: cover;
+background-position-x: 20%;
+}
+.news-img2{background-image: url(../img/honda.webp);
+background-position:center}
+.news-img3{background-image: url(../img/motor.jpg);
+background-position:center}
+
+
+.news-b1 h2
+,.news-b2 h2,
+.news-b3 h2
+{padding-top: 5%;
+    text-align: center;
+    cursor: pointer;
+    padding-bottom: 2%;
+
+}
+
+.news-b1 p,
+.news-b2 p,
+.news-b3 p
+{
+    padding: 10px;
+    color: #B0B0B0;
+
+}
+
+.news-b1 span,
+.news-b2 span,
+.news-b3 span
+{font-family: 'oswald',cursive;
+    font-size: 20px;
+    margin-left: 40%;
+    text-decoration:underline ;
+}
+
+/* -------------------------------------------------------------------------------------------------------------------- */
+
+.switch-icons{
+    width: 100%;
+    height: 50vh;
+    margin-top: 15%;
+    /* background-color: green; */
+
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+}
+
+.switch-icons1,
+.switch-icons2,
+.switch-icons3,
+.switch-icons4
+{width: 20%;
+height: 50%;
+/* background-color: darkblue; */
+
+border: 1px solid gold;
+border-radius: 20%;
+
+}
+.switch-slot,
+.switch-slot2,
+.switch-slot3,
+.switch-slot4
+{
+    width: 40%;
+    height: 35%;
+    margin: auto;
+    /* background-color: saddlebrown; */
+    
+    font-size: 70px;
+    overflow: hidden;
+
+
+}
+.switch-slot .icon-showen,
+.switch-slot2 .icon-showen2,
+.switch-slot3 .icon-showen3,
+.switch-slot4 .icon-showen4
+{
+display: block;
+margin: auto;
+color: rgb(255, 255, 255);
+ transition: 0.1s;
+
+}
+.switch-slot .icon-hidden,
+.switch-slot2 .icon-hidden2,
+.switch-slot3 .icon-hidden3,
+.switch-slot4 .icon-hidden4
+{display: block;
+    margin: auto;
+    padding-top: 20%;
+    color: gold;
+     transition: 0.1s;
+}
+
+.switch-slot:hover  .icon-showen ,
+.switch-slot2:hover  .icon-showen2 ,
+.switch-slot3:hover  .icon-showen3 ,
+.switch-slot4:hover  .icon-showen4 
+{transform: translateY(-120%);}
+
+.switch-slot:hover  .icon-hidden,
+.switch-slot2:hover  .icon-hidden2,
+.switch-slot3:hover  .icon-hidden3,
+.switch-slot4:hover  .icon-hidden4
+{transform: translateY(-100%);}
+
+.switch-icons1 h2,
+.switch-icons2 h2,
+.switch-icons3 h2,
+.switch-icons4 h2
+{font-size: 30px;}
+
+.switch-icons1 p,
+.switch-icons2 p,
+.switch-icons3 p,
+.switch-icons4 p
+{padding: 20px 60px;
+text-transform: capitalize;
+color: #B0B0B0;}
+
+/* -------------------------------------------------------------------------------------------------------------------- */
+.footer-top
+{
+    width: 100%;
+    height: 25vh;
+    /* background-color: rgb(8, 45, 46); */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr ;
+    
+}
+
+.footer-top-left
+{
+    font-size: 40px;
+    padding-left: 20px;
+    /* background-color: blue; */
+    width: fit-content;
+    cursor: pointer;
+}
+.footer-top-left h2{color: gold;font-family: 'oswald',cursive;}
+.footer-top-left p{color: #929191;}
+
+
+
+.footer-top-mid input{width: 70%;
+font-size: 30px;
+padding: 20px;
+height: 30%;}
+
+.footer-top-mid button{width: 25%;
+height: 30%;
+font-size: 30px;
+margin-top: 5%;
+cursor: pointer;
+
+}
+.footer-top-mid button:hover{background-color: gold;}
+
+.footer-top-right{
+    
+    text-align: center;
+    font-size: 40px;
+    padding-top: 7%;
+}
+.footer-top-right i{cursor: pointer;}
+.footer-top-right i:hover{color: gold;transition: 1s;font-size: 45px;}
+
+.footer
+{
+    width: 100%;
+    height: 25vh;
+    
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr ;
+    
+}
+.footer-logo{
+    background-image: url(../img/logo.jpg);
+    width: 80%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.footer li
+{color: #929191;
+    cursor: pointer;
+padding: 12px;
+width: fit-content;
+ transition: 1s;
+}
+
+.footer li:hover{border-bottom: 1px solid gold;
+font-size: 20px ;}
+
+
+.footer .list-header-foot{
+    color: rgb(255, 255, 255);
+    font-size: 30px;
+    padding: 20px 5px;
+    cursor: pointer;
+}
+
+.footer .list-header-foot:hover{font-size: 35px; color: gold;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
